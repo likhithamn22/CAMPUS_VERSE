@@ -1,0 +1,178 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidFacilityId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserPreference(data, userId) {
+      return data.keys().hasAll([
+        'userId', 'campusHandle', 'startFacilityId', 'startX', 'startY', 'checkedInFacilityId', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'userId', 'campusHandle', 'startFacilityId', 'startX', 'startY', 'checkedInFacilityId', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && data.userId == request.auth.uid
+      && data.campusHandle is string
+      && data.campusHandle.size() >= 1
+      && data.campusHandle.size() <= 80
+      && isValidFacilityId(data.startFacilityId)
+      && data.startX is number
+      && data.startX >= -24
+      && data.startX <= 24
+      && data.startY is number
+      && data.startY >= -20
+      && data.startY <= 22
+      && isValidFacilityId(data.checkedInFacilityId)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidFacilityBookmark(data, userId, facilityId) {
+      return data.keys().hasAll(['facilityId', 'ownerId', 'createdAt'])
+      && data.keys().hasOnly(['facilityId', 'ownerId', 'createdAt'])
+      && data.facilityId == facilityId
+      && isValidFacilityId(data.facilityId)
+      && data.ownerId == userId
+      && data.ownerId == request.auth.uid
+      && data.createdAt is timestamp;
+    }
+
+    function isValidFacilityStats(data, facilityId) {
+      return data.keys().hasAll(['facilityId', 'activeCheckIns', 'lastUpdatedBy', 'updatedAt'])
+      && data.keys().hasOnly(['facilityId', 'activeCheckIns', 'lastUpdatedBy', 'updatedAt'])
+      && data.facilityId == facilityId
+      && isValidFacilityId(data.facilityId)
+      && data.activeCheckIns is int
+      && data.activeCheckIns >= 0
+      && data.activeCheckIns <= 5000
+      && data.lastUpdatedBy is string
+      && data.lastUpdatedBy == request.auth.uid
+      && data.lastUpdatedBy.size() <= 128
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidCampusNote(data, noteId) {
+      return data.keys().hasAll(['noteId', 'facilityId', 'authorId', 'authorLabel', 'message', 'createdAt'])
+      && data.keys().hasOnly(['noteId', 'facilityId', 'authorId', 'authorLabel', 'message', 'createdAt'])
+      && data.noteId == noteId
+      && isValidId(data.noteId)
+      && isValidFacilityId(data.facilityId)
+      && data.authorId is string
+      && data.authorId == request.auth.uid
+      && data.authorId.size() <= 128
+      && data.authorLabel is string
+      && data.authorLabel.size() >= 1
+      && data.authorLabel.size() <= 40
+      && data.message is string
+      && data.message.size() >= 2
+      && data.message.size() <= 180
+      && data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPreference(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPreference(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'campusHandle', 'startFacilityId', 'startX', 'startY', 'checkedInFacilityId', 'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /bookmarks/{facilityId} {
+        allow get: if isValidId(userId) && isValidFacilityId(facilityId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidFacilityId(facilityId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidFacilityBookmark(incoming(), userId, facilityId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidFacilityId(facilityId)
+          && isOwner(userId);
+      }
+    }
+
+    match /facilityStats/{facilityId} {
+      allow get: if isSignedIn() && isValidFacilityId(facilityId);
+      allow list: if isSignedIn() && resource.data.activeCheckIns >= 0;
+      allow create: if isVerified()
+        && isValidFacilityId(facilityId)
+        && isValidFacilityStats(incoming(), facilityId)
+        && incoming().activeCheckIns <= 1
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidFacilityId(facilityId)
+        && isValidFacilityStats(incoming(), facilityId)
+        && incoming().facilityId == existing().facilityId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['activeCheckIns', 'lastUpdatedBy', 'updatedAt'])
+        && incoming().activeCheckIns >= existing().activeCheckIns - 1
+        && incoming().activeCheckIns <= existing().activeCheckIns + 1;
+      allow delete: if false;
+    }
+
+    match /campusNotes/{noteId} {
+      allow get: if isSignedIn() && isValidId(noteId);
+      allow list: if isSignedIn() && (resource.data.facilityId is string || resource.data.authorId == request.auth.uid);
+      allow create: if isVerified()
+        && isValidId(noteId)
+        && isValidCampusNote(incoming(), noteId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified()
+        && isValidId(noteId)
+        && existing().authorId == request.auth.uid;
+    }
+  }
+}

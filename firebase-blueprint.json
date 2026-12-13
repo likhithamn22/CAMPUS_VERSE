@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "UserPreference": {
+      "title": "UserPreference",
+      "description": "Private user campus preferences including saved starting point and active check-in.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "campusHandle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "startFacilityId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "startX": {
+          "type": "number"
+        },
+        "startY": {
+          "type": "number"
+        },
+        "checkedInFacilityId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "campusHandle",
+        "startFacilityId",
+        "startX",
+        "startY",
+        "checkedInFacilityId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FacilityStats": {
+      "title": "FacilityStats",
+      "description": "Live check-in occupancy counter for a Nova Polytechnic campus facility.",
+      "type": "object",
+      "properties": {
+        "facilityId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activeCheckIns": {
+          "type": "integer"
+        },
+        "lastUpdatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "facilityId",
+        "activeCheckIns",
+        "lastUpdatedBy",
+        "updatedAt"
+      ]
+    },
+    "CampusNote": {
+      "title": "CampusNote",
+      "description": "Short live notice or room update posted by a student for a campus facility.",
+      "type": "object",
+      "properties": {
+        "noteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "facilityId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "noteId",
+        "facilityId",
+        "authorId",
+        "authorLabel",
+        "message",
+        "createdAt"
+      ]
+    },
+    "FacilityBookmark": {
+      "title": "FacilityBookmark",
+      "description": "Favorite campus facility saved by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "facilityId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "facilityId",
+        "ownerId",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserPreference"
+      },
+      "description": "Stores each user's private campus handle, saved starting point, and active check-in."
+    },
+    "/users/{userId}/bookmarks/{facilityId}": {
+      "schema": {
+        "$ref": "#/entities/FacilityBookmark"
+      },
+      "description": "Stores bookmarked favorite campus facilities owned by the user."
+    },
+    "/facilityStats/{facilityId}": {
+      "schema": {
+        "$ref": "#/entities/FacilityStats"
+      },
+      "description": "Stores live student check-in counts per campus building."
+    },
+    "/campusNotes/{noteId}": {
+      "schema": {
+        "$ref": "#/entities/CampusNote"
+      },
+      "description": "Stores live building notices and room status updates posted by students."
+    }
+  }
+}

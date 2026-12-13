@@ -1,0 +1,8 @@
+{
+  "name": "Campus Verse",
+  "description": "Interactive 3D isometric campus map and facility directory for Nova Polytechnic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

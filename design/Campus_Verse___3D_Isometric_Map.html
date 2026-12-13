@@ -1,0 +1,1163 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Verse — 3D Isometric Map</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f5c905ef06affbde===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#10B981',
+        'warning': '#FFB95F',
+        'light-primary': '#006B5F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14B8A6',
+        'light-on-primary-container': '#00423B',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#9B4426',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F38764',
+        'light-on-tertiary-container': '#6C2106',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0FBFE',
+        'light-on-background': '#131D1F',
+        'light-surface': '#F0FBFE',
+        'light-surface-dim': '#D1DCDE',
+        'light-surface-bright': '#F0FBFE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EBF6F8',
+        'light-surface-container': '#E5F0F2',
+        'light-surface-container-high': '#DFEAED',
+        'light-surface-container-highest': '#DAE4E7',
+        'light-on-surface': '#131D1F',
+        'light-surface-variant': '#D7E6E1',
+        'light-on-surface-variant': '#3C4947',
+        'light-outline': '#6C7A77',
+        'light-outline-variant': '#BBCAC6',
+        'light-inverse-surface': '#283234',
+        'light-inverse-on-surface': '#E8F3F5',
+        'light-inverse-primary': '#4FDBC8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#4FDBC8',
+        'dark-on-primary': '#003731',
+        'dark-primary-container': '#14B8A6',
+        'dark-on-primary-container': '#00423B',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#FFB59E',
+        'dark-on-tertiary': '#5E1800',
+        'dark-tertiary-container': '#F38764',
+        'dark-on-tertiary-container': '#6C2106',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1517',
+        'dark-on-background': '#DAE4E7',
+        'dark-surface': '#0B1517',
+        'dark-surface-dim': '#0B1517',
+        'dark-surface-bright': '#313B3D',
+        'dark-surface-container-lowest': '#061012',
+        'dark-surface-container-low': '#131D1F',
+        'dark-surface-container': '#172123',
+        'dark-surface-container-high': '#222C2E',
+        'dark-surface-container-highest': '#2C3639',
+        'dark-on-surface': '#DAE4E7',
+        'dark-surface-variant': '#3C4947',
+        'dark-on-surface-variant': '#BBCAC6',
+        'dark-outline': '#859490',
+        'dark-outline-variant': '#3C4947',
+        'dark-inverse-surface': '#DAE4E7',
+        'dark-inverse-on-surface': '#283234',
+        'dark-inverse-primary': '#006B5F',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    #campus-canvas { cursor: grab; touch-action: none; }
+    #campus-canvas:active { cursor: grabbing; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased overflow-hidden selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <main class="relative min-h-screen w-full overflow-hidden">
+    <!-- Full-Bleed 3D Isometric Campus Canvas -->
+    <canvas id="campus-canvas" class="fixed inset-0 w-full h-full block" aria-label="Interactive 3D isometric campus map of Nova Polytechnic"></canvas>
+
+    <!-- Dynamic Floating 3D Location Tags Container -->
+    <div id="map-pins-layer" class="fixed inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+    <!-- TOP-LEFT HUD: Brand Pill, Search & Category Chips -->
+    <header class="fixed top-gutter-lg left-gutter-lg z-20 flex flex-col gap-gutter-sm max-w-xl pointer-events-none">
+      <div class="flex items-center gap-gutter-sm pointer-events-auto">
+        <!-- Brand & Back to Sign-In -->
+        <a href="../campus-login/CampusLogin.html" aria-label="Back to Campus Verse Sign In" class="inline-flex items-center gap-gutter-sm rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant px-gutter-md py-gutter-sm hover:border-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">deployed_code</span>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-dark-on-surface whitespace-nowrap">Campus Verse</span>
+        </a>
+
+        <!-- Search Capsule -->
+        <div class="relative flex-1 min-w-72">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+            <span class="sr-only">Search campus facilities</span>
+            <span aria-hidden="true" class="material-symbols-outlined text-title-md text-dark-primary absolute left-gutter-md pointer-events-none">search</span>
+            <input id="hud-search" type="search" placeholder="Search buildings, rooms, dining..." class="w-full rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none transition-colors duration-state-change">
+          </label>
+        </div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <nav aria-label="Facility categories" class="flex flex-wrap items-center gap-gutter-xs pointer-events-auto">
+        <button type="button" data-cat="all" class="cat-chip rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">All</button>
+        <button type="button" data-cat="academic" class="cat-chip rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Academic</button>
+        <button type="button" data-cat="dining" class="cat-chip rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Dining</button>
+        <button type="button" data-cat="sports" class="cat-chip rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Sports</button>
+        <button type="button" data-cat="dorm" class="cat-chip rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Hostels</button>
+        <button type="button" data-cat="parking" class="cat-chip rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Parking</button>
+      </nav>
+    </header>
+
+    <!-- RIGHT HUD: Collapsible Interactive Directory & Selected Facility Inspector -->
+    <aside aria-label="Campus facility directory" class="fixed top-gutter-lg right-gutter-lg bottom-gutter-lg z-20 flex flex-col gap-gutter-md w-80 pointer-events-none">
+      <!-- Directory Toggle & Header -->
+      <div class="rounded-xl bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md pointer-events-auto max-h-full overflow-hidden">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">apartment</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Nearby Facilities</h2>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <!-- COMPONENT: badge-numeric -->
+            <span id="directory-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center rounded-full bg-dark-primary/15 border border-dark-primary/30 text-dark-primary px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">7</span>
+            </span>
+            <!-- COMPONENT: button-icon -->
+            <button id="toggle-directory-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse directory" aria-expanded="true" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change hover:bg-dark-surface-bright hover:text-dark-primary">
+              <span id="toggle-directory-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">expand_less</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Facility List (Sorted by distance from Current Location Pin) -->
+        <div id="directory-list" class="flex flex-col gap-gutter-sm overflow-y-auto pr-gutter-xs">
+          <!-- Populated dynamically from campus data -->
+        </div>
+      </div>
+
+      <!-- Active Selection / Classroom Interior Inspector Card -->
+      <!-- COMPONENT: card-action -->
+      <article id="inspector-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-dark-surface-container/95 backdrop-blur-md border border-dark-primary/50 p-gutter-lg flex flex-col gap-gutter-md pointer-events-auto shadow-xl">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <!-- COMPONENT: badge-status -->
+              <span id="inspector-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-dark-primary" aria-hidden="true"></span>
+                <span data-design-text-token="mono-sm">LIVE</span>
+              </span>
+              <span id="inspector-sector" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">CENTRAL SPINE</span>
+            </div>
+            <h3 id="inspector-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Academic Blocks</h3>
+          </div>
+          <button id="close-inspector-btn" type="button" aria-label="Close inspector" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <p id="inspector-desc" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Multi-wing engineering &amp; lecture complex with Clock Tower, skybridge, and modular classrooms.
+        </p>
+
+        <div class="grid grid-cols-2 gap-gutter-sm rounded-md bg-dark-surface-container-low p-gutter-sm border border-dark-outline-variant">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Occupancy</span>
+            <span id="inspector-occupancy" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">72% · 580/800</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">From Start Pin</span>
+            <span id="inspector-walk" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">2 min · 140m</span>
+          </div>
+        </div>
+
+        <footer class="flex items-center gap-gutter-xs">
+          <button id="zoom-interior-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-sm font-label text-label-md hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+            <span id="zoom-interior-label" data-design-text-token="label-md">Interior</span>
+          </button>
+          <button id="walk-route-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-label text-label-md hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">directions_walk</span>
+            <span data-design-text-token="label-md">Walk</span>
+          </button>
+          <button id="set-building-start-btn" type="button" title="Set this location as your starting point" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary px-gutter-sm py-gutter-sm font-label text-label-md hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">pin_drop</span>
+            <span data-design-text-token="label-md">Start</span>
+          </button>
+        </footer>
+      </article>
+    </aside>
+
+    <!-- BOTTOM-LEFT HUD: Interactive Current Location Pin & Telemetry -->
+    <div class="fixed bottom-gutter-lg left-gutter-lg z-20 flex items-center gap-gutter-sm pointer-events-auto">
+      <div class="rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant p-gutter-xs pl-gutter-md flex items-center gap-gutter-sm shadow-xl">
+        <div class="flex items-center gap-gutter-xs">
+          <!-- COMPONENT: badge-dot -->
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Current location pin active" class="inline-block w-2.5 h-2.5 rounded-full bg-dark-secondary ring-4 ring-dark-secondary/25"></span>
+          <span id="start-pin-label" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface whitespace-nowrap">Start: Central Quad</span>
+        </div>
+        <button id="set-location-btn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary px-gutter-sm py-gutter-xs font-label text-label-sm hover:border-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">my_location</span>
+          <span id="set-location-text" data-design-text-token="label-sm">Drop Pin</span>
+        </button>
+        <span class="h-4 w-px bg-dark-outline-variant" aria-hidden="true"></span>
+        <span id="coords-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums pr-gutter-sm">0.58x</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM-CENTER HUD: Seamless Walk-Through Zoom Switcher -->
+    <div class="fixed bottom-gutter-lg left-1/2 -translate-x-1/2 z-20 flex items-center gap-gutter-sm pointer-events-auto">
+      <div class="rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant p-gutter-xs flex items-center gap-gutter-xs shadow-xl">
+        <button type="button" data-zoom-preset="0.58" class="zoom-preset-btn rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Macro</button>
+        <button type="button" data-zoom-preset="1.85" class="zoom-preset-btn rounded-full text-dark-on-surface-variant hover:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Walk-Through</button>
+        <button type="button" data-zoom-preset="3.85" class="zoom-preset-btn rounded-full text-dark-on-surface-variant hover:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Classroom</button>
+        <span class="h-4 w-px bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+        <button id="zoom-out-btn" type="button" aria-label="Zoom out" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+        </button>
+        <button id="zoom-in-btn" type="button" aria-label="Zoom in" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        </button>
+        <button id="reset-cam-btn" type="button" aria-label="Reset camera view" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">my_location</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('campus-canvas');
+      const ctx = canvas.getContext('2d');
+      const pinsLayer = document.getElementById('map-pins-layer');
+      const directoryList = document.getElementById('directory-list');
+      const directoryCount = document.getElementById('directory-count');
+      const coordsReadout = document.getElementById('coords-readout');
+      const startPinLabel = document.getElementById('start-pin-label');
+      const setLocationBtn = document.getElementById('set-location-btn');
+      const setLocationText = document.getElementById('set-location-text');
+
+      // Significantly larger & more detailed campus masterplan with exact requested structures
+      const facilities = [
+        {
+          id: 'academic-blocks',
+          name: 'Academic Blocks',
+          category: 'academic',
+          sector: 'CENTRAL SPINE',
+          status: 'LIVE',
+          occupancy: '72% · 580/800',
+          desc: 'Multi-wing engineering & lecture complex with Clock Tower, elevated skybridge, and modular classrooms.',
+          x: -3.2, y: -5.4, w: 6.4, d: 3.8, h: 3.0,
+          hasClockTower: true,
+          colorTop: '#193C42', colorLeft: '#10282C', colorRight: '#1E4850', accent: '#4FDBC8',
+          hasInterior: true,
+          roomName: 'Academic Blocks · Studio 210',
+          rooms: ['STUDIO 210', 'AERO LAB 212', 'SENATE 101', 'QUANTUM 104']
+        },
+        {
+          id: 'auditorium',
+          name: 'Auditorium',
+          category: 'academic',
+          sector: 'NORTH-EAST N2',
+          status: 'LIVE',
+          occupancy: '44% · 350/800',
+          desc: 'Modern faceted acoustic convocation hall with cantilevered glass foyer and tiered seating.',
+          x: 6.2, y: -5.2, w: 5.0, d: 4.2, h: 2.6,
+          isAuditorium: true,
+          colorTop: '#1B4047', colorLeft: '#112A2F', colorRight: '#214D55', accent: '#4FDBC8',
+          hasInterior: true,
+          roomName: 'Auditorium · Main Stage',
+          rooms: ['MAIN STAGE', 'BALCONY A', 'FOYER WEST', 'GREEN ROOM']
+        },
+        {
+          id: 'sports-complex',
+          name: 'Sports Complex',
+          category: 'sports',
+          sector: 'WEST ARENA W1',
+          status: 'OPEN',
+          occupancy: '61% · 245/400',
+          desc: 'Indoor multi-sport arena, synthetic 400m athletic track oval, floodlight pylons, and aquatic deck.',
+          x: -12.6, y: -4.2, w: 6.4, d: 6.8, h: 1.5,
+          isSportsComplex: true,
+          colorTop: '#173A3F', colorLeft: '#0F272B', colorRight: '#1D464C', accent: '#4FDBC8',
+          hasInterior: false
+        },
+        {
+          id: 'cafeteria',
+          name: 'Cafeteria',
+          category: 'dining',
+          sector: 'CENTRAL PLAZA C1',
+          status: 'BUSY',
+          occupancy: '84% · 336/400',
+          desc: 'Modern glass-and-timber dining pavilion with rooftop solar pergola and terrace overlooking the gardens.',
+          x: -4.8, y: 2.8, w: 4.4, d: 3.2, h: 1.7,
+          colorTop: '#2D291C', colorLeft: '#1F1C13', colorRight: '#383222', accent: '#FFB95F',
+          hasInterior: false
+        },
+        {
+          id: 'college-canteen',
+          name: 'College Canteen',
+          category: 'dining',
+          sector: 'EAST QUAD E2',
+          status: 'LIVE',
+          occupancy: '68% · 136/200',
+          desc: '24/7 student night canteen, espresso kiosk, and shaded courtyard seating between labs and hostels.',
+          x: 2.4, y: 2.6, w: 3.8, d: 2.8, h: 1.35,
+          colorTop: '#2E261B', colorLeft: '#201A12', colorRight: '#3A3022', accent: '#FFB95F',
+          hasInterior: false
+        },
+        {
+          id: 'campus-hostels',
+          name: 'Campus Hostels',
+          category: 'dorm',
+          sector: 'HOSTEL QUAD H1',
+          status: 'OPEN',
+          occupancy: '92% · 920/1000',
+          desc: 'Twin-wing residential towers with landscaped inner courtyard, study lounges, and rooftop gardens.',
+          x: 8.2, y: 2.4, w: 5.4, d: 5.2, h: 3.4,
+          colorTop: '#1A2F38', colorLeft: '#122128', colorRight: '#203944', accent: '#FFB95F',
+          hasInterior: false
+        },
+        {
+          id: 'parking',
+          name: 'Parking',
+          category: 'parking',
+          sector: 'SOUTH GATE S1',
+          status: 'OPEN',
+          occupancy: '48 EV · 3 Buses Docked',
+          desc: 'Main campus EV charging deck, visitor parking bays, and stationary shuttle bus transit terminal.',
+          x: -3.4, y: 9.2, w: 8.2, d: 3.8, h: 0.38,
+          colorTop: '#172326', colorLeft: '#0F181A', colorRight: '#1E2D31', accent: '#FFB95F',
+          hasInterior: false
+        }
+      ];
+
+      // Camera & Interactive Start Pin State (starts at South Plaza, not fixed at Academic Blocks)
+      let cam = { x: -0.5, y: 1.4, zoom: 0.58, targetX: -0.5, targetY: 1.4, targetZoom: 0.58 };
+      let selectedId = 'academic-blocks';
+      let activeCategory = 'all';
+      let searchQuery = '';
+      let showRoute = true;
+      let isPlacingStartPin = false;
+      let isDraggingStartPin = false;
+      let walkAnim = null;
+      let width = 0, height = 0, dpr = 1, time = 0;
+      let dragging = false, didDrag = false, lastPointer = { x: 0, y: 0 };
+
+      // Free Interactive Current Location Pin (starting point anywhere on campus)
+      const userPos = { x: 0.2, y: 6.2 };
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function project(wx, wy, wz) {
+        const dx = wx - cam.x;
+        const dy = wy - cam.y;
+        const unit = 44 * cam.zoom;
+        const sx = width * 0.44 + (dx - dy) * unit * 0.866;
+        const sy = height * 0.50 + (dx + dy) * unit * 0.5 - wz * unit;
+        return [sx, sy];
+      }
+
+      function screenToWorld(sx, sy) {
+        const unit = 44 * cam.zoom;
+        const rx = (sx - width * 0.44) / (unit * 0.866);
+        const ry = (sy - height * 0.50) / (unit * 0.5);
+        const dx = (rx + ry) * 0.5;
+        const dy = (ry - rx) * 0.5;
+        return {
+          x: Math.max(-24, Math.min(24, cam.x + dx)),
+          y: Math.max(-20, Math.min(22, cam.y + dy))
+        };
+      }
+
+      function getDistanceInfo(f) {
+        const cx = f.x + f.w * 0.5;
+        const cy = f.y + f.d * 0.5;
+        const distUnits = Math.hypot(cx - userPos.x, cy - userPos.y);
+        const meters = Math.max(25, Math.round(distUnits * 38));
+        const mins = Math.max(1, Math.round(meters / 75));
+        return { meters, mins };
+      }
+
+      function nearestZoneLabel(wx, wy) {
+        let best = null, minD = Infinity;
+        facilities.forEach(f => {
+          const d = Math.hypot((f.x + f.w * 0.5) - wx, (f.y + f.d * 0.5) - wy);
+          if (d < minD) { minD = d; best = f; }
+        });
+        if (best && minD < 4.5) return `Near ${best.name}`;
+        return `(${wx.toFixed(1)}, ${wy.toFixed(1)})`;
+      }
+
+      function updateStartPin(wx, wy) {
+        userPos.x = wx;
+        userPos.y = wy;
+        startPinLabel.textContent = `Start: ${nearestZoneLabel(wx, wy)}`;
+        selectFacility(selectedId, false);
+      }
+
+      // 3D Cast Shadow on ground plane for hyper-realistic depth
+      function drawCastShadow(x, y, w, d, h) {
+        const sx = h * 0.35;
+        const sy = h * 0.28;
+        const p0 = project(x + sx, y + sy, 0.01);
+        const p1 = project(x + w + sx, y + sy, 0.01);
+        const p2 = project(x + w + sx, y + d + sy, 0.01);
+        const p3 = project(x + sx, y + d + sy, 0.01);
+        ctx.beginPath();
+        ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(4, 10, 12, 0.42)';
+        ctx.fill();
+      }
+
+      function drawIsoBox(x, y, z, w, d, h, topCol, leftCol, rightCol, strokeCol, lineW) {
+        const p000 = project(x, y, z), p100 = project(x + w, y, z), p110 = project(x + w, y + d, z), p010 = project(x, y + d, z);
+        const p001 = project(x, y, z + h), p101 = project(x + w, y, z + h), p111 = project(x + w, y + d, z + h), p011 = project(x, y + d, z + h);
+
+        ctx.beginPath();
+        ctx.moveTo(p010[0], p010[1]); ctx.lineTo(p110[0], p110[1]);
+        ctx.lineTo(p111[0], p111[1]); ctx.lineTo(p011[0], p011[1]);
+        ctx.closePath();
+        ctx.fillStyle = leftCol;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(p100[0], p100[1]); ctx.lineTo(p110[0], p110[1]);
+        ctx.lineTo(p111[0], p111[1]); ctx.lineTo(p101[0], p101[1]);
+        ctx.closePath();
+        ctx.fillStyle = rightCol;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(p001[0], p001[1]); ctx.lineTo(p101[0], p101[1]);
+        ctx.lineTo(p111[0], p111[1]); ctx.lineTo(p011[0], p011[1]);
+        ctx.closePath();
+        ctx.fillStyle = topCol;
+        ctx.fill();
+
+        if (strokeCol) {
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = lineW || 1;
+          ctx.beginPath();
+          ctx.moveTo(p001[0], p001[1]); ctx.lineTo(p101[0], p101[1]);
+          ctx.lineTo(p111[0], p111[1]); ctx.lineTo(p011[0], p011[1]);
+          ctx.closePath();
+          ctx.moveTo(p110[0], p110[1]); ctx.lineTo(p111[0], p111[1]);
+          ctx.stroke();
+        }
+      }
+
+      function drawGroundPatch(x, y, w, d, fillCol, strokeCol) {
+        const p0 = project(x, y, 0.01), p1 = project(x + w, y, 0.01), p2 = project(x + w, y + d, 0.01), p3 = project(x, y + d, 0.01);
+        ctx.beginPath();
+        ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]);
+        ctx.closePath();
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        if (strokeCol) {
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+
+      function drawClassroomInterior(b, interiorAlpha) {
+        ctx.save();
+        ctx.globalAlpha = interiorAlpha;
+
+        const f00 = project(b.x + 0.14, b.y + 0.14, 0.22);
+        const f10 = project(b.x + b.w - 0.14, b.y + 0.14, 0.22);
+        const f11 = project(b.x + b.w - 0.14, b.y + b.d - 0.14, 0.22);
+        const f01 = project(b.x + 0.14, b.y + b.d - 0.14, 0.22);
+
+        ctx.beginPath();
+        ctx.moveTo(f00[0], f00[1]); ctx.lineTo(f10[0], f10[1]);
+        ctx.lineTo(f11[0], f11[1]); ctx.lineTo(f01[0], f01[1]);
+        ctx.closePath();
+        ctx.fillStyle = '#0A1E22';
+        ctx.fill();
+        ctx.strokeStyle = '#4FDBC8';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const midX = b.x + b.w * 0.5;
+        const midY = b.y + b.d * 0.5;
+        drawGroundPatch(b.x + 0.2, midY - 0.22, b.w - 0.4, 0.44, 'rgba(79, 219, 200, 0.12)', 'rgba(79, 219, 200, 0.28)');
+
+        drawIsoBox(midX - 0.04, b.y + 0.18, 0.22, 0.08, b.d - 0.36, 0.52, '#1E4850', '#122E33', '#163B42', 'rgba(79,219,200,0.5)', 1);
+        drawIsoBox(b.x + 0.18, midY - 0.24, 0.22, b.w - 0.36, 0.06, 0.44, '#1E4850', '#122E33', '#163B42', 'rgba(79,219,200,0.4)', 0.8);
+        drawIsoBox(b.x + 0.18, midY + 0.18, 0.22, b.w - 0.36, 0.06, 0.44, '#1E4850', '#122E33', '#163B42', 'rgba(79,219,200,0.4)', 0.8);
+
+        const roomNames = b.rooms || ['ROOM 101', 'ROOM 102', 'LAB 103', 'HALL 104'];
+        const halfW = (b.w - 0.6) * 0.5;
+        const halfD = (b.d - 0.8) * 0.5;
+
+        for (let ry = 0; ry < 2; ry++) {
+          for (let rx = 0; rx < 2; rx++) {
+            const roomX = b.x + 0.24 + rx * (halfW + 0.16);
+            const roomY = b.y + 0.22 + ry * (halfD + 0.44);
+            const idx = ry * 2 + rx;
+
+            // Illuminated Smart Whiteboard & Lecturer Podium
+            drawIsoBox(roomX + 0.15, roomY + 0.12, 0.22, halfW - 0.3, 0.18, 0.28, '#235961', '#14383D', '#1B4950', '#4FDBC8', 1);
+
+            // Tiered student desks with glowing monitors
+            for (let row = 0; row < 2; row++) {
+              for (let col = 0; col < 2; col++) {
+                const dx = roomX + 0.18 + col * ((halfW - 0.4) * 0.55);
+                const dy = roomY + 0.45 + row * (halfD * 0.36);
+                drawIsoBox(dx, dy, 0.22, 0.48, 0.24, 0.16, '#1D3C42', '#13282C', '#183338', 'rgba(79,219,200,0.4)', 0.7);
+                const seat = project(dx + 0.24, dy + 0.12, 0.42);
+                ctx.beginPath();
+                ctx.arc(seat[0], seat[1], Math.max(1.8, 1.15 * cam.zoom), 0, Math.PI * 2);
+                ctx.fillStyle = (idx + row + col) % 3 === 0 ? '#FFB95F' : '#4FDBC8';
+                ctx.fill();
+              }
+            }
+
+            if (cam.zoom > 2.5) {
+              const lblPos = project(roomX + halfW * 0.5, roomY + halfD * 0.5, 0.74);
+              ctx.font = '600 10px "Space Mono", monospace';
+              ctx.textAlign = 'center';
+              ctx.fillStyle = 'rgba(218, 228, 231, 0.92)';
+              ctx.fillText(roomNames[idx], lblPos[0], lblPos[1]);
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawTree(tx, ty, scale = 1) {
+        // Ground shadow
+        const sh = project(tx + 0.22, ty + 0.18, 0.01);
+        ctx.beginPath();
+        ctx.ellipse(sh[0], sh[1], Math.max(4, 7 * cam.zoom * scale), Math.max(2.5, 4 * cam.zoom * scale), 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(4, 10, 12, 0.35)';
+        ctx.fill();
+
+        const base = project(tx, ty, 0);
+        const top = project(tx, ty, 0.72 * scale);
+        ctx.strokeStyle = '#3C4947';
+        ctx.lineWidth = Math.max(1.2, 1.8 * cam.zoom);
+        ctx.beginPath(); ctx.moveTo(base[0], base[1]); ctx.lineTo(top[0], top[1]); ctx.stroke();
+
+        // Multi-tiered foliage canopy
+        ctx.beginPath();
+        ctx.arc(top[0], top[1], Math.max(3.2, 6.4 * cam.zoom * scale), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(20, 184, 166, 0.28)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(79, 219, 200, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        if (cam.zoom > 1.2) {
+          const crown = project(tx, ty, 0.92 * scale);
+          ctx.beginPath();
+          ctx.arc(crown[0], crown[1], Math.max(2, 3.8 * cam.zoom * scale), 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(79, 219, 200, 0.22)';
+          ctx.fill();
+        }
+      }
+
+      function drawLampPost(lx, ly) {
+        const base = project(lx, ly, 0);
+        const top = project(lx, ly, 0.9);
+        // Volumetric warm ground light pool at street level
+        const grad = ctx.createRadialGradient(base[0], base[1], 1, base[0], base[1], Math.max(10, 18 * cam.zoom));
+        grad.addColorStop(0, 'rgba(255, 185, 95, 0.22)');
+        grad.addColorStop(1, 'rgba(255, 185, 95, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(base[0], base[1], Math.max(10, 18 * cam.zoom), 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(187, 202, 198, 0.55)';
+        ctx.lineWidth = Math.max(1, 1.5 * cam.zoom);
+        ctx.beginPath(); ctx.moveTo(base[0], base[1]); ctx.lineTo(top[0], top[1]); ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(top[0], top[1], Math.max(2, 2.6 * cam.zoom), 0, Math.PI * 2);
+        ctx.fillStyle = '#FFB95F';
+        ctx.fill();
+      }
+
+      function drawParkedBus(bx, by) {
+        drawCastShadow(bx, by, 1.15, 0.46, 0.36);
+        drawIsoBox(bx, by, 0.38, 1.15, 0.46, 0.36, '#FFB95F', '#B87200', '#E08F00', '#FFFFFF', 0.9);
+        drawIsoBox(bx + 0.92, by + 0.06, 0.52, 0.20, 0.34, 0.14, '#0D2226', '#0A1A1E', '#14383D', '#4FDBC8', 0.6);
+      }
+
+      function render() {
+        time += 0.016;
+
+        if (walkAnim) {
+          walkAnim.t += 0.008;
+          if (walkAnim.t >= 1) {
+            walkAnim = null;
+          } else {
+            const p = walkAnim.t;
+            cam.targetX = walkAnim.sx + (walkAnim.ex - walkAnim.sx) * p;
+            cam.targetY = walkAnim.sy + (walkAnim.ey - walkAnim.sy) * p;
+            cam.targetZoom = 1.95;
+          }
+        }
+
+        cam.x += (cam.targetX - cam.x) * 0.12;
+        cam.y += (cam.targetY - cam.y) * 0.12;
+        cam.zoom += (cam.targetZoom - cam.zoom) * 0.12;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Infinite Scroll Grid
+        const gridSpan = Math.ceil(28 / Math.max(0.40, cam.zoom));
+        const gxStart = Math.floor(cam.x) - gridSpan;
+        const gxEnd = Math.floor(cam.x) + gridSpan;
+        const gyStart = Math.floor(cam.y) - gridSpan;
+        const gyEnd = Math.floor(cam.y) + gridSpan;
+
+        ctx.strokeStyle = 'rgba(79, 219, 200, 0.06)';
+        ctx.lineWidth = 1;
+        for (let gx = gxStart; gx <= gxEnd; gx++) {
+          const a = project(gx, gyStart, 0), b = project(gx, gyEnd, 0);
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        }
+        for (let gy = gyStart; gy <= gyEnd; gy++) {
+          const a = project(gxStart, gy, 0), b = project(gxEnd, gy, 0);
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        }
+
+        // Grand Campus Boundary & Botanical Gardens
+        drawGroundPatch(-14.5, -8.5, 30.0, 23.0, 'rgba(13, 29, 32, 0.55)', 'rgba(79, 219, 200, 0.18)');
+        drawGroundPatch(-5.2, -0.4, 4.2, 2.6, 'rgba(16, 185, 129, 0.11)', 'rgba(79, 219, 200, 0.30)');
+        drawGroundPatch(1.4, -0.4, 4.2, 2.6, 'rgba(16, 185, 129, 0.11)', 'rgba(79, 219, 200, 0.30)');
+        drawGroundPatch(-1.2, -0.2, 2.4, 2.0, 'rgba(20, 184, 166, 0.24)', '#4FDBC8');
+
+        // Formal Axial Boulevards + Street-level lane markings on zoom
+        const avenues = [
+          [[-14.5, -0.8], [15.0, -0.8]],
+          [[-14.5, 2.4], [15.0, 2.4]],
+          [[-14.5, 8.4], [15.0, 8.4]],
+          [[0.2, -8.5], [0.2, 14.0]],
+          [[-5.6, -8.5], [-5.6, 8.4]],
+          [[6.4, -8.5], [6.4, 8.4]]
+        ];
+        ctx.strokeStyle = 'rgba(79, 219, 200, 0.22)';
+        ctx.lineWidth = Math.max(2, 5.2 * cam.zoom);
+        avenues.forEach(([start, end]) => {
+          const pA = project(start[0], start[1], 0.02);
+          const pB = project(end[0], end[1], 0.02);
+          ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]); ctx.stroke();
+        });
+
+        if (cam.zoom > 1.15) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(218, 228, 231, 0.28)';
+          ctx.lineWidth = Math.max(1, 1.2 * cam.zoom);
+          ctx.setLineDash([6, 8]);
+          avenues.forEach(([start, end]) => {
+            const pA = project(start[0], start[1], 0.03);
+            const pB = project(end[0], end[1], 0.03);
+            ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]); ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // Glowing Navigational Route from Current Location Pin to Selected Facility
+        const sel = facilities.find(f => f.id === selectedId);
+        if (showRoute && sel) {
+          const u = project(userPos.x, userPos.y, 0.06);
+          const mid = project(sel.x + sel.w * 0.5, userPos.y, 0.06);
+          const dest = project(sel.x + sel.w * 0.5, sel.y + sel.d * 0.5, 0.06);
+
+          ctx.save();
+          ctx.strokeStyle = '#4FDBC8';
+          ctx.lineWidth = Math.max(2.5, 3.5 * cam.zoom);
+          ctx.setLineDash([8, 6]);
+          ctx.lineDashOffset = -time * 24;
+          ctx.beginPath();
+          ctx.moveTo(u[0], u[1]);
+          ctx.lineTo(mid[0], mid[1]);
+          ctx.lineTo(dest[0], dest[1]);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Sort & Render 3D Buildings with Cast Shadows
+        const sorted = [...facilities].sort((a, b) => (a.x + a.y) - (b.x + b.y));
+        const interiorBlend = Math.max(0, Math.min(1, (cam.zoom - 2.0) / 1.0));
+
+        sorted.forEach(b => {
+          const isSelected = b.id === selectedId;
+          const matchesCat = activeCategory === 'all' || b.category === activeCategory;
+          ctx.save();
+          if (!matchesCat) ctx.globalAlpha = 0.24;
+
+          drawCastShadow(b.x, b.y, b.w, b.d, b.h);
+
+          if (isSelected) {
+            const g0 = project(b.x - 0.3, b.y - 0.3, 0.03);
+            const g1 = project(b.x + b.w + 0.3, b.y - 0.3, 0.03);
+            const g2 = project(b.x + b.w + 0.3, b.y + b.d + 0.3, 0.03);
+            const g3 = project(b.x - 0.3, b.y + b.d + 0.3, 0.03);
+            ctx.beginPath();
+            ctx.moveTo(g0[0], g0[1]); ctx.lineTo(g1[0], g1[1]);
+            ctx.lineTo(g2[0], g2[1]); ctx.lineTo(g3[0], g3[1]);
+            ctx.closePath();
+            ctx.strokeStyle = b.accent;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          if (b.hasInterior && interiorBlend > 0.05) {
+            const shellHeight = b.h * (1 - interiorBlend * 0.78);
+            drawIsoBox(b.x, b.y, 0, b.w, b.d, shellHeight, b.colorTop, b.colorLeft, b.colorRight, isSelected ? b.accent : 'rgba(79,219,200,0.35)', isSelected ? 2 : 1);
+            drawClassroomInterior(b, interiorBlend);
+          } else if (b.isSportsComplex) {
+            drawGroundPatch(b.x, b.y + 3.2, b.w, 3.6, 'rgba(16, 185, 129, 0.16)', '#4FDBC8');
+            drawGroundPatch(b.x + 0.8, b.y + 3.8, b.w - 1.6, 2.4, 'rgba(20, 184, 166, 0.22)', '#FFB95F');
+            drawIsoBox(b.x, b.y, 0, b.w, 2.8, b.h, b.colorTop, b.colorLeft, b.colorRight, isSelected ? b.accent : 'rgba(79,219,200,0.35)', isSelected ? 2 : 1);
+            drawIsoBox(b.x + 0.6, b.y + 0.4, b.h, b.w - 1.2, 2.0, 0.45, '#22525A', '#153439', '#1B444B', '#4FDBC8', 1);
+          } else if (b.isAuditorium) {
+            drawIsoBox(b.x, b.y, 0, b.w, b.d, b.h * 0.65, b.colorTop, b.colorLeft, b.colorRight, isSelected ? b.accent : 'rgba(79,219,200,0.35)', isSelected ? 2 : 1);
+            drawIsoBox(b.x + 0.5, b.y + 0.5, b.h * 0.65, b.w - 1.0, b.d - 1.0, b.h * 0.45, '#22525A', '#153439', '#1B444B', '#4FDBC8', 1.2);
+          } else {
+            drawIsoBox(b.x, b.y, 0, b.w, b.d, b.h, b.colorTop, b.colorLeft, b.colorRight, isSelected ? b.accent : 'rgba(79,219,200,0.3)', isSelected ? 2 : 1);
+
+            if (b.h > 1.2) {
+              const floors = Math.floor(b.h / 0.72);
+              for (let fl = 1; fl <= floors; fl++) {
+                const wz = fl * 0.62;
+                const w1 = project(b.x + 0.25, b.y + b.d, wz);
+                const w2 = project(b.x + b.w - 0.25, b.y + b.d, wz);
+                const w3 = project(b.x + b.w, b.y + b.d - 0.25, wz);
+                const w4 = project(b.x + b.w, b.y + 0.25, wz);
+                ctx.strokeStyle = b.category === 'dorm' ? 'rgba(255, 185, 95, 0.48)' : 'rgba(79, 219, 200, 0.36)';
+                ctx.lineWidth = Math.max(1.4, 2.0 * cam.zoom);
+                ctx.beginPath(); ctx.moveTo(w1[0], w1[1]); ctx.lineTo(w2[0], w2[1]); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(w3[0], w3[1]); ctx.lineTo(w4[0], w4[1]); ctx.stroke();
+              }
+            }
+
+            if (b.hasClockTower) {
+              drawIsoBox(b.x + b.w * 0.5 - 0.6, b.y + b.d * 0.5 - 0.6, b.h, 1.2, 1.2, 2.2, '#22525A', '#153439', '#1B444B', '#4FDBC8', 1.4);
+              drawIsoBox(b.x + b.w * 0.5 - 0.25, b.y + b.d * 0.5 - 0.25, b.h + 2.2, 0.5, 0.5, 0.9, '#4FDBC8', '#14B8A6', '#25BFAD', '#FFFFFF', 1);
+            } else if (b.category === 'academic' || b.category === 'dorm') {
+              drawIsoBox(b.x + 0.5, b.y + 0.5, b.h, b.w - 1.0, b.d - 1.0, 0.32, b.colorRight, b.colorLeft, b.colorTop, isSelected ? b.accent : 'rgba(79,219,200,0.25)', 1);
+            }
+
+            if (b.category === 'parking') {
+              ctx.strokeStyle = 'rgba(255, 185, 95, 0.55)';
+              ctx.lineWidth = 1.2;
+              for (let s = 0.6; s < b.w - 0.5; s += 0.75) {
+                const s1 = project(b.x + s, b.y + 0.3, b.h + 0.02);
+                const s2 = project(b.x + s, b.y + 1.25, b.h + 0.02);
+                ctx.beginPath(); ctx.moveTo(s1[0], s1[1]); ctx.lineTo(s2[0], s2[1]); ctx.stroke();
+              }
+              drawIsoBox(b.x + 0.6, b.y + 1.6, b.h, b.w - 1.2, 0.75, 0.45, '#1D3C42', '#13282C', '#183338', '#FFB95F', 1);
+              drawParkedBus(b.x + 0.8, b.y + 2.75);
+              drawParkedBus(b.x + 2.7, b.y + 2.75);
+              drawParkedBus(b.x + 4.6, b.y + 2.75);
+            }
+          }
+          ctx.restore();
+        });
+
+        [
+          [-4.5, 0.3], [-3.2, 1.4], [-2.0, 0.4], [2.2, 0.4], [3.5, 1.4], [4.8, 0.3],
+          [-6.2, -5.0], [4.2, -5.0], [-6.2, 4.0], [7.2, 4.0], [-5.2, 7.6], [5.8, 7.6]
+        ].forEach(([tx, ty]) => drawTree(tx, ty, 1.0));
+
+        if (cam.zoom > 1.05) {
+          [[-3.0, 2.3], [0.2, 2.3], [3.4, 2.3], [-3.0, -0.9], [3.4, -0.9]].forEach(([lx, ly]) => drawLampPost(lx, ly));
+        }
+
+        // Interactive Draggable Current Location Pin (Amber Beacon)
+        const uScreen = project(userPos.x, userPos.y, 0.14);
+        const pulse = 10 + Math.sin(time * 3.5) * 3;
+        ctx.beginPath();
+        ctx.arc(uScreen[0], uScreen[1], pulse, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 185, 95, 0.28)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(uScreen[0], uScreen[1], 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFB95F';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        updatePins();
+        coordsReadout.textContent = `${cam.zoom.toFixed(2)}x`;
+        updateZoomButtons();
+        requestAnimationFrame(render);
+      }
+
+      const pinEls = {};
+      facilities.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pointer-events-auto absolute -translate-x-1/2 -translate-y-full rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs shadow-lg hover:border-dark-primary transition-colors duration-state-change';
+        btn.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${b.status === 'BUSY' ? 'bg-dark-secondary' : 'bg-dark-primary'}"></span>
+          <span class="font-label text-label-sm text-dark-on-surface whitespace-nowrap">${b.name}</span>
+        `;
+        btn.addEventListener('click', () => selectFacility(b.id, true));
+        pinsLayer.appendChild(btn);
+        pinEls[b.id] = btn;
+      });
+
+      function updatePins() {
+        facilities.forEach(b => {
+          const el = pinEls[b.id];
+          const pinZ = b.hasClockTower ? b.h + 2.8 : b.h + 0.5;
+          const [sx, sy] = project(b.x + b.w * 0.5, b.y + b.d * 0.5, pinZ);
+          el.style.left = `${sx}px`;
+          el.style.top = `${sy}px`;
+          const matchesCat = activeCategory === 'all' || b.category === activeCategory;
+          el.style.opacity = matchesCat ? '1' : '0.22';
+          if (b.id === selectedId) {
+            el.classList.add('border-dark-primary');
+          } else {
+            el.classList.remove('border-dark-primary');
+          }
+        });
+      }
+
+      function renderDirectory() {
+        const filtered = facilities
+          .filter(f => {
+            const catOk = activeCategory === 'all' || f.category === activeCategory;
+            const qOk = !searchQuery || f.name.toLowerCase().includes(searchQuery) || f.sector.toLowerCase().includes(searchQuery);
+            return catOk && qOk;
+          })
+          .map(f => ({ ...f, dist: getDistanceInfo(f) }))
+          .sort((a, b) => a.dist.meters - b.dist.meters);
+
+        directoryCount.querySelector('span').textContent = String(filtered.length);
+        directoryList.innerHTML = '';
+
+        filtered.forEach(f => {
+          const item = document.createElement('div');
+          item.setAttribute('role', 'button');
+          item.setAttribute('tabindex', '0');
+          item.setAttribute('data-component-id', 'card-interactive-2');
+          item.setAttribute('data-component-type', 'card');
+          item.setAttribute('data-component-variant', 'interactive');
+          const activeBorder = f.id === selectedId ? 'border-dark-primary bg-dark-surface-container-high' : 'border-dark-outline-variant bg-dark-surface-container-low';
+          item.className = `rounded-md border ${activeBorder} p-gutter-md flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change hover:bg-dark-surface-container-high hover:border-dark-primary`;
+          item.innerHTML = `
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">${f.name}</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">${f.dist.meters}m</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">${f.dist.mins} min walk · ${f.sector}</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${f.status === 'BUSY' ? 'text-dark-secondary' : 'text-dark-primary'}">${f.status}</span>
+            </div>
+          `;
+          item.addEventListener('click', () => selectFacility(f.id, true));
+          item.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectFacility(f.id, true); } });
+          directoryList.appendChild(item);
+        });
+      }
+
+      function selectFacility(id, panTo) {
+        selectedId = id;
+        walkAnim = null;
+        const f = facilities.find(item => item.id === id);
+        if (!f) return;
+        const dist = getDistanceInfo(f);
+
+        document.getElementById('inspector-card').hidden = false;
+        document.getElementById('inspector-title').textContent = cam.targetZoom >= 2.6 && f.hasInterior ? f.roomName : f.name;
+        document.getElementById('inspector-sector').textContent = f.sector;
+        document.getElementById('inspector-desc').textContent = f.desc;
+        document.getElementById('inspector-occupancy').textContent = f.occupancy;
+        document.getElementById('inspector-walk').textContent = `${dist.mins} min · ${dist.meters}m`;
+        document.getElementById('zoom-interior-label').textContent = f.hasInterior ? 'Interior' : 'Focus';
+
+        const badge = document.getElementById('inspector-badge');
+        badge.querySelector('span:last-child').textContent = f.status;
+
+        if (panTo) {
+          cam.targetX = f.x + f.w * 0.5;
+          cam.targetY = f.y + f.d * 0.5;
+          if (cam.targetZoom < 1.2) cam.targetZoom = 1.65;
+        }
+        renderDirectory();
+      }
+
+      function updateZoomButtons() {
+        document.querySelectorAll('.zoom-preset-btn').forEach(btn => {
+          const val = parseFloat(btn.dataset.zoomPreset);
+          const isMatch = (val < 1.0 && cam.targetZoom < 1.25) ||
+                          (val >= 1.0 && val < 2.6 && cam.targetZoom >= 1.25 && cam.targetZoom < 2.6) ||
+                          (val >= 2.6 && cam.targetZoom >= 2.6);
+          if (isMatch) {
+            btn.className = 'zoom-preset-btn rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change';
+          } else {
+            btn.className = 'zoom-preset-btn rounded-full text-dark-on-surface-variant hover:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change';
+          }
+        });
+      }
+
+      // Direct Pin Dragging, Double-Click Drop, and Infinite Panning
+      canvas.addEventListener('pointerdown', e => {
+        const uScreen = project(userPos.x, userPos.y, 0.14);
+        if (Math.hypot(e.clientX - uScreen[0], e.clientY - uScreen[1]) < 18) {
+          isDraggingStartPin = true;
+          canvas.style.cursor = 'grabbing';
+          canvas.setPointerCapture(e.pointerId);
+          return;
+        }
+        dragging = true;
+        didDrag = false;
+        walkAnim = null;
+        lastPointer = { x: e.clientX, y: e.clientY };
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (isDraggingStartPin) {
+          const pt = screenToWorld(e.clientX, e.clientY);
+          updateStartPin(pt.x, pt.y);
+          return;
+        }
+        if (!dragging) return;
+        const moveDist = Math.hypot(e.clientX - lastPointer.x, e.clientY - lastPointer.y);
+        if (moveDist > 3) didDrag = true;
+        const dx = (e.clientX - lastPointer.x) / (44 * cam.zoom);
+        const dy = (e.clientY - lastPointer.y) / (44 * cam.zoom);
+        cam.targetX -= (dx * 0.577 + dy);
+        cam.targetY -= (dy - dx * 0.577);
+        lastPointer = { x: e.clientX, y: e.clientY };
+      });
+
+      canvas.addEventListener('pointerup', e => {
+        if (isDraggingStartPin) {
+          isDraggingStartPin = false;
+          canvas.style.cursor = 'grab';
+          return;
+        }
+        if (!didDrag && isPlacingStartPin) {
+          const pt = screenToWorld(e.clientX, e.clientY);
+          updateStartPin(pt.x, pt.y);
+          isPlacingStartPin = false;
+          canvas.style.cursor = 'grab';
+          setLocationText.textContent = 'Drop Pin';
+        }
+        dragging = false;
+      });
+
+      // Double-click anywhere on campus to freely set exact starting point
+      canvas.addEventListener('dblclick', e => {
+        const pt = screenToWorld(e.clientX, e.clientY);
+        updateStartPin(pt.x, pt.y);
+      });
+
+      setLocationBtn.addEventListener('click', () => {
+        isPlacingStartPin = !isPlacingStartPin;
+        canvas.style.cursor = isPlacingStartPin ? 'crosshair' : 'grab';
+        setLocationText.textContent = isPlacingStartPin ? 'Click Map...' : 'Drop Pin';
+      });
+
+      document.getElementById('set-building-start-btn').addEventListener('click', () => {
+        const f = facilities.find(item => item.id === selectedId);
+        if (!f) return;
+        updateStartPin(f.x + f.w * 0.5, f.y + f.d + 0.4);
+      });
+
+      // Pointer-centered hyper-smooth wheel zoom
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        walkAnim = null;
+        const before = screenToWorld(e.clientX, e.clientY);
+        const factor = e.deltaY < 0 ? 1.14 : 0.88;
+        const nextZoom = Math.max(0.40, Math.min(4.8, cam.targetZoom * factor));
+        cam.targetZoom = nextZoom;
+        cam.targetX += (before.x - cam.targetX) * 0.14;
+        cam.targetY += (before.y - cam.targetY) * 0.14;
+      }, { passive: false });
+
+      document.querySelectorAll('.cat-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.dataset.cat;
+          document.querySelectorAll('.cat-chip').forEach(c => {
+            c.className = c.dataset.cat === activeCategory
+              ? 'cat-chip rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change'
+              : 'cat-chip rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change';
+          });
+          renderDirectory();
+        });
+      });
+
+      document.getElementById('hud-search').addEventListener('input', e => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderDirectory();
+      });
+
+      document.getElementById('toggle-directory-btn').addEventListener('click', () => {
+        const list = document.getElementById('directory-list');
+        const icon = document.getElementById('toggle-directory-icon');
+        const isHidden = list.hidden;
+        list.hidden = !isHidden;
+        icon.textContent = isHidden ? 'expand_less' : 'expand_more';
+      });
+
+      document.getElementById('close-inspector-btn').addEventListener('click', () => {
+        document.getElementById('inspector-card').hidden = true;
+      });
+
+      document.getElementById('zoom-interior-btn').addEventListener('click', () => {
+        const f = facilities.find(item => item.id === selectedId);
+        if (!f) return;
+        walkAnim = null;
+        cam.targetX = f.x + f.w * 0.5;
+        cam.targetY = f.y + f.d * 0.5;
+        cam.targetZoom = f.hasInterior ? 3.85 : 2.0;
+        if (f.hasInterior) {
+          document.getElementById('inspector-title').textContent = f.roomName;
+        }
+      });
+
+      document.getElementById('walk-route-btn').addEventListener('click', () => {
+        const f = facilities.find(item => item.id === selectedId);
+        if (!f) return;
+        showRoute = true;
+        walkAnim = {
+          sx: userPos.x,
+          sy: userPos.y,
+          ex: f.x + f.w * 0.5,
+          ey: f.y + f.d * 0.5,
+          t: 0
+        };
+      });
+
+      document.querySelectorAll('.zoom-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          walkAnim = null;
+          cam.targetZoom = parseFloat(btn.dataset.zoomPreset);
+        });
+      });
+
+      document.getElementById('zoom-in-btn').addEventListener('click', () => {
+        walkAnim = null;
+        cam.targetZoom = Math.min(4.8, cam.targetZoom * 1.25);
+      });
+      document.getElementById('zoom-out-btn').addEventListener('click', () => {
+        walkAnim = null;
+        cam.targetZoom = Math.max(0.40, cam.targetZoom * 0.8);
+      });
+      document.getElementById('reset-cam-btn').addEventListener('click', () => {
+        walkAnim = null;
+        cam.targetX = -0.5; cam.targetY = 1.2; cam.targetZoom = 0.58;
+      });
+
+      resize();
+      window.addEventListener('resize', resize);
+      selectFacility('academic-blocks', false);
+      render();
+    })();
+  </script>
+
+
+</body></html>

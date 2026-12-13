@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-accent: #F59E0B;
+  --color-success: #10B981;
+  --color-warning: #FFB95F;
+
+  --color-light-primary: #006B5F;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #14B8A6;
+  --color-light-on-primary-container: #00423B;
+  --color-light-secondary: #855300;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEA619;
+  --color-light-on-secondary-container: #684000;
+  --color-light-tertiary: #9B4426;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #F38764;
+  --color-light-on-tertiary-container: #6C2106;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F0FBFE;
+  --color-light-on-background: #131D1F;
+  --color-light-surface: #F0FBFE;
+  --color-light-surface-dim: #D1DCDE;
+  --color-light-surface-bright: #F0FBFE;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #EBF6F8;
+  --color-light-surface-container: #E5F0F2;
+  --color-light-surface-container-high: #DFEAED;
+  --color-light-surface-container-highest: #DAE4E7;
+  --color-light-on-surface: #131D1F;
+  --color-light-surface-variant: #D7E6E1;
+  --color-light-on-surface-variant: #3C4947;
+  --color-light-outline: #6C7A77;
+  --color-light-outline-variant: #BBCAC6;
+  --color-light-inverse-surface: #283234;
+  --color-light-inverse-on-surface: #E8F3F5;
+  --color-light-inverse-primary: #4FDBC8;
+  --color-light-shadow: #000000;
+  --color-light-scrim: #000000;
+
+  --color-dark-primary: #4FDBC8;
+  --color-dark-on-primary: #003731;
+  --color-dark-primary-container: #14B8A6;
+  --color-dark-on-primary-container: #00423B;
+  --color-dark-secondary: #FFB95F;
+  --color-dark-on-secondary: #472A00;
+  --color-dark-secondary-container: #EE9800;
+  --color-dark-on-secondary-container: #5B3800;
+  --color-dark-tertiary: #FFB59E;
+  --color-dark-on-tertiary: #5E1800;
+  --color-dark-tertiary-container: #F38764;
+  --color-dark-on-tertiary-container: #6C2106;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #0B1517;
+  --color-dark-on-background: #DAE4E7;
+  --color-dark-surface: #0B1517;
+  --color-dark-surface-dim: #0B1517;
+  --color-dark-surface-bright: #313B3D;
+  --color-dark-surface-container-lowest: #061012;
+  --color-dark-surface-container-low: #131D1F;
+  --color-dark-surface-container: #172123;
+  --color-dark-surface-container-high: #222C2E;
+  --color-dark-surface-container-highest: #2C3639;
+  --color-dark-on-surface: #DAE4E7;
+  --color-dark-surface-variant: #3C4947;
+  --color-dark-on-surface-variant: #BBCAC6;
+  --color-dark-outline: #859490;
+  --color-dark-outline-variant: #3C4947;
+  --color-dark-inverse-surface: #DAE4E7;
+  --color-dark-inverse-on-surface: #283234;
+  --color-dark-inverse-primary: #006B5F;
+  --color-dark-shadow: #000000;
+  --color-dark-scrim: #000000;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 400;
+
+  --text-mono-sm: 11px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.2px;
+  --text-mono-sm--font-weight: 400;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 280ms;
+  --transition-duration-surface-exit: 180ms;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portal-enter {
+  animation: fadeSlideUp 360ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+#campus-canvas {
+  cursor: grab;
+  touch-action: none;
+}
+
+#campus-canvas:active {
+  cursor: grabbing;
+}
+
+/* Custom subtle dark scrollbar for facility directory */
+#directory-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+#directory-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#directory-list::-webkit-scrollbar-thumb {
+  background: rgba(133, 148, 144, 0.35);
+  border-radius: 9999px;
+}
+
+#directory-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 219, 200, 0.55);
+}
